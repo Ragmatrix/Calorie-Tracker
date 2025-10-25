@@ -1,0 +1,141 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #fffaf5;
+    color: #333;
+  }
+  
+  /* Navbar */
+  /* Trainer Email Section */
+#trainer-email-section {
+  margin-top: 20px;
+}
+
+#trainer-email-section h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #333;
+}
+/* Error message styling */
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+#trainer-email-section input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#trainer-email-section input:focus {
+  border-color: #e76f51;
+  outline: none;
+  box-shadow: 0 0 6px rgba(231, 111, 81, 0.4);
+}
+
+#savedTrainerEmail {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #2a9d8f; /* greenish accent for success */
+  font-weight: 500;
+}
+
+  
+  /* Form Section */
+  #form_container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  
+  #form_container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .form-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .form-card h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  #trainer-email-section input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  
+  .form-card input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  
+  .button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  
+  button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: #f4a261;
+    color: white;
+    transition: background 0.3s;
+  }
+  
+  button:hover {
+    background-color: #e76f51;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    background-color: #e76f51;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .submit-btn:hover {
+    background-color: #d65a40;
+  }
+  
+  .center {
+    text-align: center;
+  }
+  
+  #result {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+  

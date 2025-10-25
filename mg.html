@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Goal</title>
+  <link rel="stylesheet" href="mg.css">
+</head>
+<body>
+  <div class="container">
+    <div id="calorie-info"></div>
+
+    <h3>Select Your Goal</h3>
+    <div class="goal-options">
+      <button class="goal-btn" data-goal="lose">Lose Weight</button>
+      <button class="goal-btn" data-goal="maintain">Maintain Weight</button>
+      <button class="goal-btn" data-goal="gain">Gain Weight</button>
+    </div>
+
+    <!-- Goal weight input -->
+    <div id="goal-weight-section" style="display:none; margin-top:20px;">
+      <h3>Enter Your Goal Weight</h3>
+      <input type="number" id="goalWeight" placeholder="Goal Weight (kg)">
+      <p id="goal-error" class="error-msg"></p>
+      <button id="nextBtn" disabled>Next</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results" style="display:none; margin-top:20px;"></div>
+    <button id ="goNextPageBtn">Lets get started!</button>
+  </div>
+
+  <script src="mg.js"></script>
+</body>
+</html>

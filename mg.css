@@ -1,0 +1,123 @@
+/* Center container */
+body {
+  font-family: "Poppins", sans-serif; /* match previous tracker style */
+  background: #fffaf5;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* allow scrolling on smaller screens */
+  margin: 0;
+  padding: 20px;
+}
+
+/* Main card */
+.container {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  transition: transform 0.2s;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+/* Headings and info */
+#calorie-info h3,
+.goal-title,
+#results h3 {
+  color: #e76f51;
+  margin-bottom: 10px;
+}
+
+#calorie-info p,
+#results p {
+  margin-top: 5px;
+  font-size: 15px;
+  color: #555;
+}
+
+/* Goal buttons */
+.goal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.goal-btn {
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: #f4a261;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.goal-btn:hover {
+  background-color: #e76f51;
+}
+
+/* Input fields */
+input[type="number"] {
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* Next/Action buttons */
+button#nextBtn,
+#goNextPageBtn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: #f4a261;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button#nextBtn:hover:not(:disabled),
+#goNextPageBtn:hover {
+  background-color: #e76f51;
+}
+
+button#nextBtn:disabled {
+  background-color: #f1c7a0;
+  cursor: not-allowed;
+}
+
+/* Error messages */
+.error-msg {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Results box */
+#results {
+  background: #fff0e6;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  margin-top: 20px;
+  text-align: center;
+}
+
+#results p b {
+  color: #000;
+}

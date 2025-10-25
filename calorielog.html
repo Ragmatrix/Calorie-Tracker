@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calorie Tracker App</title>
+  
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "2vMKJ0-Jp71n2wqhd",
+      });
+   })();
+</script>
+
+  <link rel="stylesheet" href="calorielog.css">
+</head>
+<body>
+
+  <!-- ✅ Fixed Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">CalTracker</div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="calorielog.html" class="active">Log Meals</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ✅ Main Page Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Summary Bar -->
+      <section class="summary-card" id="summary-bar">
+        <h2>Today’s Progress</h2>
+        <p>Calories: <span id="calories-today">0</span> / <span id="target-calories">2200</span> kcal</p>
+        <progress id="calorie-progress" value="0" max="2200"></progress>
+      </section>
+
+      <!-- Meal Logging Card -->
+      <section class="meal-card">
+        <h2>Log a Meal</h2>
+        <form class="food-form">
+          <div class="meal-inputs">
+            <input type="text" class="food-input" placeholder="Food (e.g. Chicken)">
+            <input type="number" class="grams-input" placeholder="Grams">
+          </div>
+          <button type="button" class="searchBtn">Add Meal</button>
+        </form>
+      </section>
+
+      <!-- Meals List Card -->
+      <section class="meal-list-card" id="meal-list">
+        <h2>Meals Logged Today</h2>
+        <ul id="meals"></ul>
+      </section>
+      
+    </div>
+  </main>
+
+  <!-- Toastify JS -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function() {
+      emailjs.init("2vMKJ0-Jp71n2wqhd"); // your public key
+    })();
+  </script>
+  
+  <!-- Your App Scripts -->
+  <script type="module" src="calorielog.js"></script>
+  <script type="module" src="firebaseConfig.js"></script>
+
+
+
+</body>
+</html>

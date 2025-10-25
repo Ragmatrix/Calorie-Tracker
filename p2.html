@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance Calories</title>
+  <link rel="stylesheet" href="p2.css">
+  <script src="p2.js" defer></script>
+
+  <!-- Toastify Library -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar">
+    <div id="logo">
+      <a href="p1.html"><img src="logo3.png" alt="Logo"></a>
+  
+  <!-- Form Section -->
+  <div id="form_container">
+    <h1>Calculate Your Maintenance Calories</h1>
+    <form id="Client-physical-details" novalidate>
+      
+      <!-- Gender -->
+      <div class="form-card">
+        <h2>What is your sex?</h2>
+        <div class="button-group">
+          <button type="button" class="gender_button opt1">Male</button>
+          <button type="button" class="gender_button opt2">Female</button>
+        </div>
+      </div>
+
+      <!-- Age -->
+      <div class="form-card">
+        <h2>How old are you?</h2>
+        <input type="number" id="age" name="age" placeholder="Enter your age">
+      </div>
+
+      <!-- Height -->
+      <div class="form-card">
+        <h2>How tall are you?</h2>
+        <input type="number" id="height" name="height" placeholder="Height in cm">
+      </div>
+
+      <!-- Weight -->
+      <div class="form-card">
+        <h2>How much do you weigh?</h2>
+        <input type="number" id="weight" name="weight" placeholder="Weight in kg">
+      </div>
+
+      <!-- Activity Level -->
+      <div class="form-card">
+        <h2>How active are you daily?</h2>
+        <div class="button-group">
+          <button type="button" class="activity_button lightly">Lightly active</button>
+          <button type="button" class="activity_button moderately">Moderately active</button>
+          <button type="button" class="activity_button active">Active</button>
+          <button type="button" class="activity_button super">Super active</button>
+        </div>
+      </div>
+      <div id="trainer-email-section" class="form-card">
+        <h2>Trainer Email</h2>
+        <input type="email" id="trainerEmail" placeholder="Example@gmail.com">
+        <button class="save-btn" onclick="saveTrainerEmail()">Save Email</button>
+        <p id="savedTrainerEmail"></p>
+        <p id="trainerEmailError" class="error-message"></p>
+      
+      </div>
+      
+      
+      <!-- Submit -->
+      <div class="form-card center">
+        <input type="submit" value="Calculate Calories" class="submit-btn">
+      </div>
+    </form>
+  </div>
+</body>
+</html>
