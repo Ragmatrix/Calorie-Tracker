@@ -11,17 +11,6 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-</script>
-<script type="text/javascript">
-   (function(){
-      emailjs.init({
-        publicKey: "2vMKJ0-Jp71n2wqhd",
-      });
-   })();
-</script>
-
   <link rel="stylesheet" href="calorielog.css">
 </head>
 <body>
@@ -34,6 +23,7 @@
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="calorielog.html" class="active">Log Meals</a></li>
         <li><a href="history.html">History</a></li>
+        <li><a href="#" id="logout-btn">Logout</a></li>
       </ul>
     </div>
   </nav>
@@ -72,16 +62,9 @@
 
   <!-- Toastify JS -->
   <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script type="text/javascript">
-    (function() {
-      emailjs.init("2vMKJ0-Jp71n2wqhd"); // your public key
-    })();
-  </script>
-  
+
   <!-- Your App Scripts -->
   <script type="module" src="calorielog.js"></script>
-  <script type="module" src="firebaseConfig.js"></script>
 
 
 

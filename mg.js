@@ -1,4 +1,36 @@
-window.onload = function () {
+// mg.js - Goal Setting Page
+// User selects their fitness goal (lose/maintain/gain weight)
+// Updated to work with Supabase
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_SUPABASE_ANON_KEY;
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+window.onload = async function () {
+  // Check if user is logged in
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // Get user profile from database
+  const { data: profile, error } = await supabase
+    .from('user_profiles')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  if (error || !profile) {
+    console.error('Error loading profile:', error);
+    alert('Please complete your profile setup first');
+    window.location.href = 'p2.html';
+    return;
+  }
+
   const calorieInfoDiv = document.getElementById("calorie-info");
   const goalButtons = document.querySelectorAll(".goal-btn");
   const goalWeightSection = document.getElementById("goal-weight-section");
@@ -6,9 +38,10 @@ window.onload = function () {
   const nextBtn = document.getElementById("nextBtn");
   const errorMsg = document.getElementById("goal-error");
   const resultsDiv = document.getElementById("results");
+  const goNextPageBtn = document.getElementById("goNextPageBtn");
 
-  const maintenanceCalories = Number(localStorage.getItem("maintenanceCalories"));
-  const currentWeight = Number(localStorage.getItem("orgWeight"));
+  const maintenanceCalories = profile.maintenance_calories;
+  const currentWeight = profile.weight;
 
   // Show maintenance calories
   calorieInfoDiv.innerHTML = `
@@ -19,25 +52,32 @@ window.onload = function () {
 
   // Handle goal button clicks
   goalButtons.forEach(button => {
-    button.addEventListener("click", e => {
+    button.addEventListener("click", async (e) => {
       selectedGoal = e.target.dataset.goal;
-      localStorage.setItem("selectedGoal", selectedGoal);
+
+      // Highlight selected button
+      goalButtons.forEach(b => b.style.backgroundColor = '');
+      e.target.style.backgroundColor = '#2a9d8f';
 
       if (selectedGoal === "maintain") {
-        showResults(currentWeight, currentWeight, maintenanceCalories, maintenanceCalories, "Maintain");
+        // For maintain goal, show results immediately
+        await showResults(currentWeight, currentWeight, maintenanceCalories, maintenanceCalories, "maintain");
+        goalWeightSection.style.display = "none";
       } else {
+        // Show goal weight input section
         goalWeightSection.style.display = "block";
+        resultsDiv.style.display = "none";
       }
     });
   });
 
-  // Enable Next only when input changes
+  // Enable Next button only when input changes
   goalWeightInput.addEventListener("input", () => {
     nextBtn.disabled = !goalWeightInput.value.trim();
   });
 
   // Handle Next button
-  nextBtn.addEventListener("click", () => {
+  nextBtn.addEventListener("click", async () => {
     const goalWeight = Number(goalWeightInput.value);
     errorMsg.textContent = "";
 
@@ -59,25 +99,24 @@ window.onload = function () {
       return;
     }
 
-    // Save goal weight
-    localStorage.setItem("goalWeight", goalWeight);
-
     let adjustedCalories = maintenanceCalories;
     let weeks = 0;
 
+    // Calculate adjusted calories and estimated time
     if (selectedGoal === "lose") {
-      adjustedCalories = maintenanceCalories - 500;
-      weeks = Math.ceil((currentWeight - goalWeight) / 0.45);
+      adjustedCalories = maintenanceCalories - 500; // 500 calorie deficit
+      weeks = Math.ceil((currentWeight - goalWeight) / 0.45); // Lose ~0.45kg per week
     } else if (selectedGoal === "gain") {
-      adjustedCalories = maintenanceCalories + 500;
-      weeks = Math.ceil((goalWeight - currentWeight) / 0.45);
+      adjustedCalories = maintenanceCalories + 500; // 500 calorie surplus
+      weeks = Math.ceil((goalWeight - currentWeight) / 0.45); // Gain ~0.45kg per week
     }
 
     // Show results
-    showResults(currentWeight, goalWeight, maintenanceCalories, adjustedCalories, selectedGoal, weeks);
+    await showResults(currentWeight, goalWeight, maintenanceCalories, adjustedCalories, selectedGoal, weeks);
   });
 
-  function showResults(current, goal, maintenance, adjusted, goalType, weeks = 0) {
+  // Show results and save to database
+  async function showResults(current, goal, maintenance, adjusted, goalType, weeks = 0) {
     resultsDiv.style.display = "block";
     resultsDiv.innerHTML = `
       <h3>🎯 Your Plan</h3>
@@ -88,11 +127,30 @@ window.onload = function () {
       <p><b>Target Calories:</b> ${adjusted} kcal/day</p>
       ${goalType !== "maintain" ? `<p><b>Estimated Duration:</b> ~${weeks} weeks</p>` : ""}
     `;
-  }
-  // Redirect button
-const goNextPageBtn = document.getElementById("goNextPageBtn");
-goNextPageBtn.addEventListener("click", () => {
-  window.location.href = "../p.2/calorielog.html"; // change to your next page
-});
 
+    // Save goal to database
+    try {
+      const { error } = await supabase
+        .from('user_profiles')
+        .update({
+          goal_type: goalType,
+          goal_weight: goal,
+          target_calories: adjusted,
+          updated_at: new Date().toISOString()
+        })
+        .eq('user_id', session.user.id);
+
+      if (error) throw error;
+
+      console.log('Goal saved successfully!');
+    } catch (error) {
+      console.error('Error saving goal:', error);
+      alert('Error saving goal: ' + error.message);
+    }
+  }
+
+  // Redirect to calorie logging page
+  goNextPageBtn.addEventListener("click", () => {
+    window.location.href = "calorielog.html";
+  });
 };

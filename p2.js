@@ -1,9 +1,28 @@
-window.onload = function () {
+// p2.js - Profile Setup Page
+// This collects user's physical details and calculates maintenance calories
+// Updated to use Supabase instead of Firebase
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Initialize Supabase
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_SUPABASE_ANON_KEY;
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+window.onload = async function () {
+  // Check if user is logged in
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    window.location.href = 'index.html';
+    return;
+  }
+
   const heightInput = document.getElementById("height");
   const weightInput = document.getElementById("weight");
   const ageInput = document.getElementById("age");
-  const trainerEmailInput = document.getElementById("trainerEmail"); // ✅ define trainer email input
-  const errorMsg = document.getElementById("trainerEmailError"); // ✅ error message element
+  const trainerEmailInput = document.getElementById("trainerEmail");
+  const errorMsg = document.getElementById("trainerEmailError");
 
   const genderButtons = document.querySelectorAll(".gender_button");
   const activityButtons = document.querySelectorAll(".activity_button");
@@ -11,7 +30,7 @@ window.onload = function () {
   let selectedGender = "";
   let selectedActivity = "";
 
-  // --- Gender selection ---
+  // Gender selection
   genderButtons.forEach(button => {
     button.addEventListener("click", e => {
       genderButtons.forEach(b => b.classList.remove("selected"));
@@ -25,7 +44,7 @@ window.onload = function () {
     });
   });
 
-  // --- Activity selection ---
+  // Activity level selection
   const activityMap = {
     lightly: "lightly active",
     moderately: "moderately active",
@@ -46,8 +65,8 @@ window.onload = function () {
     });
   });
 
-  // --- Form submission ---
-  document.getElementById("Client-physical-details").addEventListener("submit", function (e) {
+  // Form submission
+  document.getElementById("Client-physical-details").addEventListener("submit", async function (e) {
     e.preventDefault();
 
     if (!ageInput.value.trim()) return showToast("Please enter your age.");
@@ -58,17 +77,19 @@ window.onload = function () {
     const height = Number(heightInput.value);
     const weight = Number(weightInput.value);
 
+    // Validation
     if (isNaN(age) || age < 10 || age > 120) return showToast("Please enter an age between 10–120.");
     if (isNaN(height) || height < 50 || height > 272) return showToast("Please enter a height between 50–272 cm.");
     if (isNaN(weight) || weight < 10 || weight > 635) return showToast("Please enter a weight between 10–635 kg.");
     if (!selectedGender) return showToast("Please select a gender.");
     if (!selectedActivity) return showToast("Please select an activity level.");
 
-    // ✅ BMR calculation (Mifflin-St Jeor)
+    // Calculate BMR using Mifflin-St Jeor equation
     let bmr = selectedGender === "male"
       ? (10 * weight) + (6.25 * height) - (5 * age) + 5
       : (10 * weight) + (6.25 * height) - (5 * age) - 161;
 
+    // Apply activity multiplier
     let multiplier = {
       "lightly active": 1.375,
       "moderately active": 1.55,
@@ -76,66 +97,73 @@ window.onload = function () {
       "super active": 1.9
     }[selectedActivity];
 
-    let mc = bmr * multiplier;
+    let maintenanceCalories = Math.round(bmr * multiplier);
 
-    // ✅ Save to localStorage
-    localStorage.setItem("maintenanceCalories", mc.toFixed(0));
-    localStorage.setItem("orgWeight", weight);
+    // Get trainer email if provided
+    const trainerEmail = trainerEmailInput.value.trim() || null;
 
-    window.location.href = "mg.html";
+    try {
+      // Save to Supabase database
+      const { data, error } = await supabase
+        .from('user_profiles')
+        .insert([
+          {
+            user_id: session.user.id,
+            age: age,
+            height: height,
+            weight: weight,
+            gender: selectedGender,
+            activity_level: selectedActivity,
+            maintenance_calories: maintenanceCalories,
+            trainer_email: trainerEmail
+          }
+        ])
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      showToast("Profile saved! Redirecting to goal setup...", "#2a9d8f");
+
+      // Redirect to goal setting page after 1 second
+      setTimeout(() => {
+        window.location.href = 'mg.html';
+      }, 1000);
+
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      showToast("Error saving profile: " + error.message);
+    }
   });
 
-  // --- Real-time Gmail validation ---
+  // Real-time email validation (optional feature)
   trainerEmailInput.addEventListener("input", () => {
-    const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (!trainerEmailInput.value.trim()) {
-      errorMsg.textContent = ""; // clear if empty
+      errorMsg.textContent = "";
       trainerEmailInput.style.borderColor = "#ccc";
       return;
     }
 
-    if (!gmailRegex.test(trainerEmailInput.value.trim())) {
+    if (!emailRegex.test(trainerEmailInput.value.trim())) {
       trainerEmailInput.style.borderColor = "red";
-      errorMsg.textContent = "Please enter a valid Gmail address (ending with @gmail.com).";
+      errorMsg.textContent = "Please enter a valid email address.";
     } else {
       trainerEmailInput.style.borderColor = "green";
       errorMsg.textContent = "";
     }
   });
 
-  // --- Save trainer email (optional button) ---
-  function saveTrainerEmail() {
-    const email = trainerEmailInput.value.trim();
-    const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
-
-    if (!email) {
-      errorMsg.textContent = "Please enter an email.";
-      return;
-    }
-
-    if (!gmailRegex.test(email)) {
-      errorMsg.textContent = "Please enter a valid Gmail address (ending with @gmail.com).";
-      return;
-    }
-
-    localStorage.setItem("trainerEmail", email);
-    errorMsg.style.color = "green";
-    errorMsg.textContent = "Trainer Gmail saved successfully!";
-  }
-
-  // --- Toast helper ---
-  function showToast(message) {
+  // Toast notification helper
+  function showToast(message, color = "#ff5e57") {
     Toastify({
       text: message,
       duration: 3000,
       gravity: "top",
       position: "right",
-      backgroundColor: "#ff5e57",
+      backgroundColor: color,
       stopOnFocus: true,
     }).showToast();
   }
-
-  // Make saveTrainerEmail available globally
-  window.saveTrainerEmail = saveTrainerEmail;
 };

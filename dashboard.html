@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CalTracker</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="calorielog.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">CalTracker</div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="calorielog.html">Log Meals</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+
+      <!-- Welcome Section -->
+      <section class="welcome-card">
+        <h1>Welcome back! <span id="user-email"></span></h1>
+        <p id="motivational-message">Keep up the great work tracking your nutrition!</p>
+      </section>
+
+      <!-- Stats Overview -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Today's Calories</h3>
+          <p class="stat-value"><span id="today-calories">0</span> kcal</p>
+          <p class="stat-label">Target: <span id="target-calories">0</span> kcal</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Current Weight</h3>
+          <p class="stat-value"><span id="current-weight">0</span> kg</p>
+          <p class="stat-label">Goal: <span id="goal-weight">0</span> kg</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Days Tracked</h3>
+          <p class="stat-value"><span id="days-tracked">0</span></p>
+          <p class="stat-label">Keep it up!</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Goal Type</h3>
+          <p class="stat-value" id="goal-type">Maintain</p>
+          <p class="stat-label">Stay consistent</p>
+        </div>
+      </section>
+
+      <!-- Weekly Progress Chart -->
+      <section class="chart-card">
+        <h2>Last 7 Days Progress</h2>
+        <div id="chart-container">
+          <canvas id="weekly-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="activity-card">
+        <h2>Recent Meals</h2>
+        <div id="recent-meals">
+          <p>Loading recent activity...</p>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="actions-card">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+          <a href="calorielog.html" class="action-btn">Log a Meal</a>
+          <a href="history.html" class="action-btn">View History</a>
+          <a href="mg.html" class="action-btn">Update Goal</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History - CalTracker</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="calorielog.css">
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">CalTracker</div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="calorielog.html">Log Meals</a></li>
+        <li><a href="history.html" class="active">History</a></li>
+        <li><a href="#" id="logout-btn">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+
+      <section class="header-section">
+        <h1>Your Calorie History</h1>
+        <p>View all your past meals and daily logs</p>
+      </section>
+
+      <!-- Filter Section -->
+      <section class="filter-card">
+        <h3>Filter by Date</h3>
+        <div class="filter-inputs">
+          <input type="date" id="start-date">
+          <span>to</span>
+          <input type="date" id="end-date">
+          <button id="filter-btn">Filter</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+      </section>
+
+      <!-- Daily Logs Summary -->
+      <section class="logs-card">
+        <h2>Daily Summary</h2>
+        <div id="daily-logs">
+          <p>Loading history...</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script type="module" src="history.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "caltracker-app",
+  "version": "1.0.0",
+  "description": "IB Computer Science IA - Calorie Tracking Application",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["calorie-tracker", "nutrition", "fitness", "ib-cs-ia"],
+  "author": "IB DP Student",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
